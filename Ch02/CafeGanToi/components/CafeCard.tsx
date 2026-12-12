@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     color: '#b45309'
   },
   heart: {
-    fontSize: 18,
+    fontSize: 28,
     color: '#ff375f'
   }
 });
