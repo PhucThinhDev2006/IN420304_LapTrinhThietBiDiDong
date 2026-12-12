@@ -7,7 +7,7 @@ interface CafeCardProps {
   onToggleLike: () => void;
 }
 
-// A reusable card: everything it shows comes in through props
+
 export default function CafeCard({ cafe, liked, onToggleLike }: CafeCardProps) {
   return (
     <View style={styles.card}>
@@ -22,3 +22,29 @@ export default function CafeCard({ cafe, liked, onToggleLike }: CafeCardProps) {
     </View>
   );
 }
+const styles = StyleSheet.create({
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 16,
+    marginBottom: 12,
+    borderRadius: 16,
+    backgroundColor: '#fff',
+  },
+  name: { 
+    fontSize: 18, 
+    fontWeight: '600'
+  },
+  address: {
+    marginTop: 2,
+    color: '#6e6e73'
+  },
+  rating: {
+    marginTop: 6,
+    color: '#b45309'
+  },
+  heart: {
+    fontSize: 18,
+    color: '#ff375f'
+  }
+});
