@@ -23,9 +23,11 @@ export default function App() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.header}>
-      <Text style={styles.title}>Cà phê gần tôi</Text>
+        <Text style={styles.title}>Cà phê gần tôi</Text>
+        <View style={styles.pill}>
+          <Text style={styles.pillText}>♥ {likedIds.length}</Text>
+        </View>
       </View>
-      <Text style={styles.sub}>Đã thích: {likedIds.length}</Text>
       {CAFES.map((cafe) => (
         <CafeCard
           key={cafe.id}
@@ -39,8 +41,9 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  container: { flexGrow: 1, padding: 20, paddingTop: 64, backgroundColor: '#f5f5f7' },
-  title: { fontSize: 28, fontWeight: '700' },
-  sub: { marginTop: 4, marginBottom: 16, color: '#6e6e73' },
+  container: { padding: space.lg, paddingTop: 64 },
+  title: { fontSize: 28, fontWeight: '700', color: colors.ink },
   header: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: space.lg, },
+  pill: { paddingHorizontal: space.md, paddingVertical: space.md, backgroundColor: colors.card, },
+  pillText: { color: colors.accent, fontWeight: '600' },
 });
