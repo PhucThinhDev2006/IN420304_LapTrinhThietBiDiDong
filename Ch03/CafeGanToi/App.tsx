@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import CafeCard from './components/CafeCard';
 import type { Cafe } from './types';
+import { colors, radius, space } from './theme';
 
 // Sample data lives inline for now; it moves to its own file in lesson 4
 const CAFES: Cafe[] = [
@@ -21,7 +22,9 @@ export default function App() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
+      <View style={styles.header}>
       <Text style={styles.title}>Cà phê gần tôi</Text>
+      </View>
       <Text style={styles.sub}>Đã thích: {likedIds.length}</Text>
       {CAFES.map((cafe) => (
         <CafeCard
@@ -39,4 +42,5 @@ const styles = StyleSheet.create({
   container: { flexGrow: 1, padding: 20, paddingTop: 64, backgroundColor: '#f5f5f7' },
   title: { fontSize: 28, fontWeight: '700' },
   sub: { marginTop: 4, marginBottom: 16, color: '#6e6e73' },
+  header: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: space.lg, },
 });
