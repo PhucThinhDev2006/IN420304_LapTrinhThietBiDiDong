@@ -9,10 +9,14 @@ const CAFES: Cafe[] = [
   { id: '1', name: 'Hoa Sen Coffee', address: '12 Đường Sen', rating: 4.6 },
   { id: '2', name: 'Góc Phố', address: '34 Đường Phố', rating: 4.2 },
   { id: '3', name: 'Mộc Cà Phê', address: '5 Hẻm Mộc', rating: 4.8 },
+  { id: '4', name: 'Nắng Sớm', address: '78 Đường Nắng', rating: 4.4},
 ];
 
 export default function App() {
   const [likedIds, setLikedIds] = useState<string[]>([]);
+
+  const { width } = useWindowDimensions();
+  const wide = width >= 600;
 
   function toggleLike(id: string) {
     setLikedIds((prev) =>
@@ -21,21 +25,25 @@ export default function App() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView style={{backgroundColor: colors.bg}} contentContainerStyle={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Cà phê gần tôi</Text>
         <View style={styles.pill}>
           <Text style={styles.pillText}>♥ {likedIds.length}</Text>
         </View>
-      </View>
+      </View>  
+      <View style={styles.grid}>
       {CAFES.map((cafe) => (
         <CafeCard
           key={cafe.id}
           cafe={cafe}
+          style={{width: wide ? '48.5%' : '100%'}}
           liked={likedIds.includes(cafe.id)}
           onToggleLike={() => toggleLike(cafe.id)}
         />
       ))}
+      </View>
+      
     </ScrollView>
   );
 }
@@ -44,6 +52,7 @@ const styles = StyleSheet.create({
   container: { padding: space.lg, paddingTop: 64 },
   title: { fontSize: 28, fontWeight: '700', color: colors.ink },
   header: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: space.lg, },
-  pill: { paddingHorizontal: space.md, paddingVertical: space.md, backgroundColor: colors.card, },
+  pill: { paddingHorizontal: space.md, paddingVertical: space.sm, backgroundColor: colors.card, borderRadius: radius.pill},
   pillText: { color: colors.accent, fontWeight: '600' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: space.md },
 });
