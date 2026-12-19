@@ -1,14 +1,16 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
 import type { Cafe } from '../types';
 
 interface CafeCardProps {
   cafe: Cafe;
   liked: boolean;
   onToggleLike: () => void;
+  style?: StyleProp<ViewStyle>;
 }
 
 
-export default function CafeCard({ cafe, liked, onToggleLike }: CafeCardProps) {
+export default function CafeCard({ cafe, liked, onToggleLike, style }: CafeCardProps) {
   return (
     <View style={styles.card}>
       <View style={{ flex: 1 }}>
