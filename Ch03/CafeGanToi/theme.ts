@@ -1,6 +1,6 @@
 export const colors = {
     bg: '#F5f5f7',
-    card: '#fffff',
+    card: '#ffffff',
     ink: '#1d1d1f',
     mute: '#6e6e73',
     brand: '#0a84ff',
