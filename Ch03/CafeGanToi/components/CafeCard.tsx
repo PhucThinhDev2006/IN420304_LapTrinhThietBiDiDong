@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
+import { colors, radius, space } from '../theme';
 import type { Cafe } from '../types';
 
 interface CafeCardProps {
@@ -35,25 +36,55 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
+    gap: space.md,
+    padding: space.md,
     marginBottom: 12,
-    borderRadius: 16,
-    backgroundColor: '#fff',
+    borderRadius: radius.card,
+    backgroundColor: colors.card,
   },
   name: { 
     fontSize: 18, 
-    fontWeight: '600'
+    fontWeight: '600',
+    color: colors.ink
   },
   address: {
-    marginTop: 2,
-    color: '#6e6e73'
+    color: colors.mute
   },
-  rating: {
-    marginTop: 6,
-    color: '#b45309'
+  avatar: {
+    width: 56,
+    height: 56,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.brand,
+  },
+  avatarText: {
+    color: '#fff',
+    fontSize: 24,
+    fontWeight: '700'
+  },
+  info: {
+    flex: 1,
+    gap: 2
+  },
+  badge: {
+    alignSelf: 'flex-start',
+    marginTop: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: radius.pill,
+    backgroundColor: '#fff4e0',
+  },
+  badgeText: {
+    color: colors.star,
+    fontWeight: '600',
+    fontSize: 13
   },
   heart: {
     fontSize: 28,
-    color: '#ff375f'
-  }
+    color: colors.accent
+  },
+  heartOff: {
+    color: colors.mute
+  },
 });
